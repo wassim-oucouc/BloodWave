@@ -1,11 +1,13 @@
 package org.example.bloodwave.application.dto.response;
 
+import lombok.Data;
 import org.example.bloodwave.application.dto.request.DonDTO;
 import org.example.bloodwave.domain.enumeration.GroupeSanguin;
 
 import java.time.LocalDate;
 import java.util.List;
 
+@Data
 public class DonneurDtoResponse extends UtilisateurDtoResponse{
 
     private GroupeSanguin groupeSanguin;
