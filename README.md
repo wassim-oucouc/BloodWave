@@ -260,3 +260,16 @@ https://github.com/wassim-oucouc
 If you find this project useful, consider giving it a ⭐ on GitHub.
 
 Your support is greatly appreciated!
+
+
+## Configuration & Secrets
+
+Secrets are never stored in the repository. Copy `.env.example` to `.env` (git-ignored) and fill in real values:
+
+```bash
+cp .env.example .env
+openssl rand -base64 48   # use as JWT_SECRET_KEY
+docker compose up -d
+```
+
+Spring Boot reads `.env` automatically (`spring.config.import`) and Docker Compose injects the same variables into the containers. In Jenkins, only the `dockerhub-creds` credential is required (tests use a dummy key from `application-test.properties`).

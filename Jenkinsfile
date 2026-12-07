@@ -54,6 +54,9 @@ pipeline {
     }
 
     post {
+        always {
+            sh 'docker logout || true'
+        }
         success {
             echo 'Build, Test, and Docker Push completed successfully!'
         }
